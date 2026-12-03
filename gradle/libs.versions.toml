@@ -1,68 +1,31 @@
 [versions]
-# Accompanist
-accompanist = "0.37.3"
-accompanist-appcompat-theme = "0.36.0"
-# Compose
-activity-compose = "1.13.0"
 # Android Gradle Plugin
 agp = "9.3.3"
 # Material
 android-material = "1.14.0"
-androidx-lifecycle-runtime-ktx = "2.11.1"
+androidx-core-ktx = "1.19.1"
 # AndroidX
-androidx-test = "1.7.0"
 androidx-test-ext-junit = "1.3.0"
-androidx-test-runner = "1.7.0"
 appcompat = "1.8.0"
-# Camera
-camera-x = "1.7.0"
-coil-compose = "2.7.0"
-compose-bom = "2026.11.01"
+espresso = "3.7.0"
 junit = "4.13.2"
 # Kotlin
 kotlin = "2.5.0"
-kotlinxSerialization = "1.9.0"
+kotlinxSerialization = "1.13.0"
 # Unit test
-mockk = "1.14.13"
 robolectric = "4.18.1"
 
 [libraries]
-kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
-# Accompanist
-accompanist-appcompat-theme = { module = "com.google.accompanist:accompanist-appcompat-theme", version.ref = "accompanist-appcompat-theme" }
-accompanist-permissions = { module = "com.google.accompanist:accompanist-permissions", version.ref = "accompanist" }
-androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity-compose" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
-# Camera
-androidx-camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "camera-x" }
-androidx-camera-core = { module = "androidx.camera:camera-core", version.ref = "camera-x" }
-androidx-camera-extensions = { module = "androidx.camera:camera-extensions", version.ref = "camera-x" }
-androidx-camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "camera-x" }
-androidx-camera-video = { module = "androidx.camera:camera-video", version.ref = "camera-x" }
-androidx-camera-view = { module = "androidx.camera:camera-view", version.ref = "camera-x" }
-androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose-bom" }
-androidx-compose-material3-material3 = { module = "androidx.compose.material3:material3" }
-# Compose
-androidx-compose-ui = { module = "androidx.compose.ui:ui" }
-androidx-compose-ui-graphics = { module = "androidx.compose.ui:ui-graphics" }
-androidx-compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
-androidx-compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
-androidx-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
-androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
-androidx-lifecycle-lifecycle-runtime-ktx = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "androidx-lifecycle-runtime-ktx" }
-androidx-test-core = { module = "androidx.test:core", version.ref = "androidx-test" }
-androidx-test-core-ktx = { module = "androidx.test:core-ktx", version.ref = "androidx-test" }
+androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidx-core-ktx" }
+androidx-test-espresso-core = { module = "androidx.test.espresso:espresso-core", version.ref = "espresso" }
 # Androidx
 androidx-test-ext-junit-androidx-test-ext-junit = { module = "androidx.test.ext:junit", version.ref = "androidx-test-ext-junit" }
-androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidx-test-runner" }
-coil-compose-coil-compose = { module = "io.coil-kt:coil-compose", version.ref = "coil-compose" }
 junit = { module = "junit:junit", version.ref = "junit" }
+kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect", version.ref = "kotlin" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
 # Google
 material = { module = "com.google.android.material:material", version.ref = "android-material" }
-# Mockk
-mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
-mockk-agent = { module = "io.mockk:mockk-agent", version.ref = "mockk" }
-mockk-android = { module = "io.mockk:mockk-android", version.ref = "mockk" }
 # Robolectric
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 
@@ -71,41 +34,3 @@ android-application = { id = "com.android.application", version.ref = "agp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
-
-[bundles]
-accompanist = [
-    "accompanist-appcompat-theme",
-    "accompanist-permissions",
-]
-android-test = [
-    "androidx-test-core",
-    "androidx-test-core-ktx",
-    "androidx-test-ext-junit-androidx-test-ext-junit",
-    "androidx-test-runner",
-    "mockk-android",
-]
-camera = [
-    "androidx-camera-camera2",
-    "androidx-camera-core",
-    "androidx-camera-extensions",
-    "androidx-camera-lifecycle",
-    "androidx-camera-video",
-    "androidx-camera-view",
-]
-compose = [
-    "androidx-activity-compose",
-    "androidx-compose-material3-material3",
-    "androidx-compose-ui",
-    "androidx-compose-ui-graphics",
-    "androidx-compose-ui-test-junit4",
-    "androidx-compose-ui-test-manifest",
-    "androidx-compose-ui-tooling",
-    "androidx-compose-ui-tooling-preview",
-    "coil-compose-coil-compose",
-]
-unit-test = [
-    "junit",
-    "mockk",
-    "mockk-agent",
-    "robolectric",
-]
