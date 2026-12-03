@@ -6,6 +6,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.os.Bundle
 import android.util.Log
+import androidx.core.content.ContextCompat
 import dk.gls.kdw.configuration.model.ScannerConnection
 import dk.gls.kdw.model.scanner.ScannerOutput
 import dk.gls.kdw.model.scanner.ScannerResult
@@ -177,7 +178,10 @@ class DataWedgeHardwareScanner(
                     }
                 }
             }
-            context.registerReceiver(receiver, createIntentFilter())
+            ContextCompat.registerReceiver(context,
+                receiver,
+                createIntentFilter(),
+                ContextCompat.RECEIVER_EXPORTED)
             awaitClose {
                 context.unregisterReceiver(receiver)
             }
