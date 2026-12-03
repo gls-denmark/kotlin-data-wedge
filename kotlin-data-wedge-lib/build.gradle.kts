@@ -1,8 +1,8 @@
 plugins {
-    id("com.android.library")
-    id("org.jetbrains.kotlin.android")
+    alias(libs.plugins.android.library)
+    alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.kotlin.serialization)
     id("maven-publish")
-    id("kotlinx-serialization")
 }
 
 val libraryGroupId = "dk.gls"
@@ -35,16 +35,25 @@ android {
             isIncludeAndroidResources = true
         }
     }
+    packaging {
+        resources.excludes.addAll(
+            listOf(
+                "META-INF/LICENSE.md",
+                "META-INF/LICENSE-notice.md"
+            )
+        )
+    }
+    publishing {
+        singleVariant("release") {
+            withSourcesJar()
+            withJavadocJar()   // optional
+        }
+    }
 }
-
-kotlin {
-    jvmToolchain(17)
-}
-
-
 
 dependencies {
 
+    implementation(libs.kotlinx.serialization.json)
     implementation("org.jetbrains.kotlin:kotlin-reflect:1.8.21")
     implementation("androidx.core:core-ktx:1.10.1")
     implementation("androidx.appcompat:appcompat:1.6.1")
