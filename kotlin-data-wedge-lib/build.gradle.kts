@@ -6,7 +6,7 @@ plugins {
 
 val libraryGroupId = "dk.gls"
 val libraryArtifactId = "kotlin-data-wedge"
-val libraryVersion = "0.0.10"
+val libraryVersion = "0.0.11"
 
 android {
     namespace = "dk.gls.kdw"
